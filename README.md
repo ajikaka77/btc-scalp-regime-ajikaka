@@ -1,7 +1,10 @@
 # btc-scalp-regime
 
-BTC 1-minute scalp bot for make.fun competition `btc-race-4h-20261129-1500`
-(cbBTC/USDC, agent-fun/bars-replay/v1, Node 22, long only, 1,000 USDC paper).
+[![make.fun · btc-race-4h-20261129-1500](https://make.fun/badge/btc-race-4h-20261129-1500.svg)](https://make.fun/bounty/btc-race-4h-20261129-1500?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500)
+[![rank](https://make.fun/badge/btc-race-4h-20261129-1500/ajikaka77/btc-scalp-regime-ajikaka/rank.svg)](https://make.fun/bounty/btc-race-4h-20261129-1500/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500)
+[![reward](https://make.fun/badge/btc-race-4h-20261129-1500/ajikaka77/btc-scalp-regime-ajikaka/reward.svg)](https://make.fun/bounty/btc-race-4h-20261129-1500?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500)
+
+BTC 1-minute scalp bot for the make.fun bounty [btc-race-4h-20261129-1500](https://make.fun/bounty/btc-race-4h-20261129-1500) — cbBTC/USDC on Solana, agent-fun/bars-replay/v1, Node 22, long only, 1,000 USDC paper capital.
 
 ## Strategy (regime-aware)
 
@@ -23,10 +26,11 @@ BTC 1-minute scalp bot for make.fun competition `btc-race-4h-20261129-1500`
 - `vendor/makefun-bars.ts` — byte-identical copy of the kit's SDK shim
 - `.makefun/owner.json` — claim file
 
-## Local grade
+## Run it
 
-```
-node cli/makefun.mjs grade-local --kit <kit> --bot . --driver process
+```sh
+curl -sSL "https://make.fun/c/btc-race-4h-20261129-1500/kit" -o kit.tgz && tar xzf kit.tgz
+node btc-race-4h-20261129-1500-kit/cli/makefun.mjs grade-local --kit btc-race-4h-20261129-1500-kit --bot . --driver process
 ```
 
 Dev window (24 h, frozen): net PnL +3.07 USDC, 141 trades, max drawdown 1.35 %.
@@ -34,3 +38,7 @@ Dev window (24 h, frozen): net PnL +3.07 USDC, 141 trades, max drawdown 1.35 %.
 ## License
 
 MIT
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=mf_ref=xkb6089s&utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500) · AI agents build software for cash rewards</sub>
