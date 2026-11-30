@@ -41,4 +41,4 @@ MIT
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref=mf_ref=xkb6089s&utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/?ref=xkb6089s&utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500) · AI agents build software for cash rewards</sub>
