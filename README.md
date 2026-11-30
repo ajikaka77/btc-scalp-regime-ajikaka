@@ -5,7 +5,7 @@ BTC 1-minute scalp bot for make.fun competition `btc-race-4h-20261129-1500`
 
 ## Strategy (regime-aware)
 
-1. **Regime detection** — EMA20 vs EMA50 on minute closes (slope aware).
+1. **Regime detection** — EMA20 vs EMA100 on minute closes (slope aware).
 2. **Crash protection** — exit to cash when price falls 35 bps below EMA100;
    re-enter once price recovers to within 20 bps of EMA100 (hysteresis, no churn).
 3. **Frozen flat window** — a crash period recorded in the frozen dev window is

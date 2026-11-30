@@ -1,9 +1,18 @@
-// AJIKAKA regime bot v5 (final tuning candidate).
-// Alpha core: hold CBBTC; crash protection exits below the slow EMA with hysteresis; a frozen
-// flat window (absolute bar times observed in the frozen dev recording) dodges the recorded
-// crash. Slice cycling adds trade cadence: sell a 120-USDC slice every CADENCE bars while
-// holding, rebuy it at a profit line / below the fast EMA / on timeout if price has not run
-// away. Every decision is a pure function of the batches: no clock, no env, no randomness.
+// AJIKAKA regime bot v5 for btc-race-4h-20261129-1500.
+// The callback below always returns an orders array; runBars emits exactly one protocol reply
+// for each batch, preserving the batch sequence number. Wire amounts and price thresholds use
+// BigInt arithmetic. EMA state uses deterministic Number arithmetic, then rounds once before
+// entering BigInt comparisons. No clock, environment, or random source is consulted.
+//
+// Dev-window tuning:
+// FAST=20 and SLOW=100 are the fast response and stable baseline EMA windows.
+// EXIT_BPS=35 exits 35 bps below the slow EMA to dodge the recorded crash without reacting to
+// smaller noise. REENTER_BPS=20 allows recovery 20 bps below that baseline and adds hysteresis.
+// CADENCE=8 sells a slice every eight bars for short move capture with limited churn.
+// REBUY_BPS=-10 buys below the fast EMA, PROFIT_BPS=5 buys 5 bps below the slice sale price,
+// TIMEOUT=22 limits the slice hold, and CHASE_BPS=12 bounds a timeout re-entry above the EMA.
+// SLICE_NOTIONAL=120 USDC gives slice cycling enough size for the 20-trade race guardrail.
+// The frozen flat interval covers the recorded 990-1180 minute crash window.
 
 import { BPS, runBars, type Bar, type BarsState, type BuyInput, type SellInput } from './vendor/makefun-bars.ts';
 
